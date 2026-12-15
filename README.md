@@ -22,6 +22,8 @@
 - Validación de token de recuperación: `GET /api/recuperarpassword/:token`
 - Restablecer contraseña: `POST /api/nuevopassword/:token`
 - Confirmación (ruta disponible): `GET /api/confirmar/:token`
+- Visualizar perfil: `GET /perfil`
+- Actualizar perfil: `GET /api/actualizarperfil/:id`
 
 ## Variables de entorno
 
