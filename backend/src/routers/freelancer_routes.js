@@ -6,7 +6,8 @@ import {
   comprobarTokenPasword,
   crearNuevoPassword,
   login,
-  perfil
+  perfil,
+  actualizarPerfil
 } from "../controllers/freelancer_controller.js"
 import { verificarTokenJWT } from "../middlewares/JWT.js"
 
@@ -21,5 +22,6 @@ router.post("/nuevopassword/:token", crearNuevoPassword)
 router.post("/login", login)
 
 router.get("/perfil", verificarTokenJWT, perfil)
+router.put('/actualizarperfil/:id',verificarTokenJWT,actualizarPerfil)
 
 export default router

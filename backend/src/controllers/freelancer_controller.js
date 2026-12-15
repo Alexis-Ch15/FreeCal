@@ -1,10 +1,11 @@
 import { sendMailToRecoveryPassword, sendMailToRegister } from "../helpers/sendMail.js"
 import { crearTokenJWT } from "../middlewares/JWT.js"
 import Freelancer from "../models/Freelancer.js"
+import mongoose from "mongoose"
 
 const registro = async (req, res) => {
   try {
-    const { email, password } = req.body
+    const {nombre,apellido, email,password,direccion,celular } = req.body
     if (Object.values(req.body).includes("")) return res.status(400).json({ msg: "Lo sentimos, debes llenar todos los campos" })
     const verificarEmailBDD = await Freelancer.findOne({ email })
     if (verificarEmailBDD) return res.status(400).json({ msg: "Lo sentimos, el email ya se encuentra registrado" })
@@ -19,7 +20,7 @@ const registro = async (req, res) => {
     await nuevoFreelancer.save()
     res.status(201).json({ msg: "Revisa tu correo para confirmar tu cuenta" })
   } catch (error) {
-    res.status(500).json({ msg: `❌ Error en el servidor - ${error}` })
+    res.status(500).json({ msg: ` Error en el servidor - ${error}` })
   }
 }
 
@@ -136,7 +137,49 @@ const perfil = (req, res) => {
     res.status(500).json({ msg: `Error del servidor - ${error}` })
   }
 }
+const actualizarPerfil = async (req,res)=>{
 
+    try {
+        const {id} = req.params
+        const {nombre,apellido,direccion,celular,email} = req.body
+
+        if( !mongoose.Types.ObjectId.isValid(id) ) return res.status(400).json({msg:`ID inválido: ${id}`})
+        const freelancerBDD = await Freelancer.findById(id)
+        if(!freelancerBDD) return res.status(404).json({ msg: `No existe el Usuariol con ID ${id}` })
+        if (Object.values(req.body).includes("")) return res.status(400).json({msg:"Debes llenar todos los campos"})
+        if (freelancerBDD.email !== email)
+        {
+            const emailExistente  = await Freelancer.findOne({email})
+            if (emailExistente )
+            {
+                return res.status(400).json({msg:`El email ya se encuentra registrado`})  
+            }
+        }
+
+        freelancerBDD.nombre = nombre ?? freelancerBDD.nombre
+        freelancerBDD.apellido = apellido ?? freelancerBDD.apellido
+        freelancerBDD.direccion = direccion ?? freelancerBDD.direccion
+        freelancerBDD.celular = celular ?? freelancerBDD.celular
+        freelancerBDD.email = email ?? freelancerBDD.email
+        await freelancerBDD.save()
+
+        const datosPerfil = {
+            _id: freelancerBDD._id,
+            nombre: freelancerBDD.nombre,
+            apellido: freelancerBDD.apellido,
+            direccion: freelancerBDD.direccion,
+            celular: freelancerBDD.celular,
+            email: freelancerBDD.email,
+            rol: freelancerBDD.rol
+        }
+
+        res.status(200).json({ datosPerfil })
+        
+    } catch (error) {
+        console.error(error)
+        res.status(500).json({ msg: `Error en el servidor - ${error}` })
+    }
+}
 export {
   registro,
   confirmarMail,
@@ -144,5 +187,6 @@ export {
   comprobarTokenPasword,
   crearNuevoPassword,
   login,
-  perfil
+  perfil,
+  actualizarPerfil
 }

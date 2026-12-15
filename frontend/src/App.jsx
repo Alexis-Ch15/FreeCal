@@ -7,8 +7,21 @@ import { Confirm } from './pages/Confirm'
 import Dashboard from './layout/Dashboard'
 import PublicRoute from './routes/PublicRoute'
 import ProtectedRoute from './routes/ProtectedRoute'
+import { useEffect } from 'react'
+import storeProfile from './context/storeProfile'
+import storeAuth from './context/storeAuth'
+import FormularioPerfil from './components/profile/FormProfile'
+import { CardProfile } from './components/CardProfile'
 
 function App() {
+  const { profile} = storeProfile()
+  const { token } = storeAuth()
+
+  useEffect(() => {
+    if(token){
+      profile()
+    }
+  }, [token])
   return (
     <>
       <BrowserRouter>
@@ -26,11 +39,17 @@ function App() {
             <Route path='*' element={<Navigate to="/login" />} />
           </Route>
 
-          <Route path='/dashboard' element={
-            <ProtectedRoute>
-              <Dashboard />
-            </ProtectedRoute>
-          } />
+          <Route
+            path='/dashboard'
+            element={
+              <ProtectedRoute>
+                <Dashboard />
+              </ProtectedRoute>
+            }
+          >
+            <Route index element={<CardProfile />} />
+            <Route path='profile' element={<FormularioPerfil />} />
+          </Route>
 
         </Routes>
       </BrowserRouter>
