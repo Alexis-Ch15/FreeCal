@@ -5,13 +5,21 @@ import { Forgot } from './pages/Forgot'
 import { Reset } from './pages/Reset'
 import { Confirm } from './pages/Confirm'
 import Dashboard from './layout/Dashboard'
+
+import { List } from "./pages/List"
+import { Create } from "./pages/Create"
+import { Details } from "./pages/Details"
+import { Update } from "./pages/Update"
+import { Chat } from "./pages/Chat"
+
 import PublicRoute from './routes/PublicRoute'
 import ProtectedRoute from './routes/ProtectedRoute'
 import { useEffect } from 'react'
 import storeProfile from './context/storeProfile'
 import storeAuth from './context/storeAuth'
 import FormularioPerfil from './components/profile/FormProfile'
-import { CardProfile } from './components/CardProfile'
+import { CardProfile } from './components/profile/CardProfile'
+
 
 function App() {
   const { profile} = storeProfile()
@@ -35,21 +43,18 @@ function App() {
             <Route path='forgot/:id' element={<Forgot />} />
             <Route path='reset/:token' element={<Reset />} />
             <Route path='confirm/:token' element={<Confirm />} />
-            <Route path='confirmar/:token' element={<Confirm />} />
             <Route path='*' element={<Navigate to="/login" />} />
           </Route>
 
-          <Route
-            path='/dashboard'
-            element={
-              <ProtectedRoute>
-                <Dashboard />
-              </ProtectedRoute>
-            }
-          >
-            <Route index element={<CardProfile />} />
-            <Route path='profile' element={<FormularioPerfil />} />
-          </Route>
+            <Route path="/dashboard" element={<Dashboard />}>
+              <Route index element={<CardProfile />} />
+              <Route path="profile" element={<FormularioPerfil />} />
+              <Route path="list" element={<List />} />
+              <Route path="details/:id" element={<Details />} />
+              <Route path="create" element={<Create />} />
+              <Route path="update/:id" element={<Update />} />
+              <Route path="chat" element={<Chat />} />
+            </Route>
 
         </Routes>
       </BrowserRouter>

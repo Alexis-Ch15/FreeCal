@@ -1,6 +1,6 @@
 import jwt from "jsonwebtoken"
 import Freelancer from "../models/Freelancer.js"
-
+import Cliente from "../models/Cliente.js"
 const crearTokenJWT = (id, rol) => {
   return jwt.sign({ id, rol }, process.env.JWT_SECRET, { expiresIn: "1d" })
 }
@@ -16,6 +16,11 @@ const verificarTokenJWT = async (req, res, next) => {
       if (!freelancerBDD) return res.status(401).json({ msg: "Usuario no encontrado" })
       req.freelancerHeader = freelancerBDD
       return next()
+    }else{
+            const clienteBDD = await Cliente.findById(id).lean().select("-password")
+            if (!clienteBDD) return res.status(401).json({ msg: "Usuario no encontrado" })
+            req.clienteHeader = clienteBDD
+            next()
     }
     return res.status(401).json({ msg: "Token invalido o expirado" })
   } catch (error) {

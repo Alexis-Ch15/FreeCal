@@ -8,103 +8,141 @@ const Dashboard = () => {
     const { clearToken } = storeAuth()
     const { user } = storeProfile()
 
-    return (
-        <div className='min-h-screen bg-gray-100 md:flex'>
+return (
+        <div className="min-h-screen bg-gray-50 md:flex">
             {/* Menú de navegación lateral */}
-            <aside className='bg-gray-800 px-5 py-6 md:w-1/5 md:shrink-0'>
-                <h2 className='text-center text-3xl font-black text-slate-100'>
+            <aside className="border-b border-gray-200 bg-white px-5 py-6 md:w-1/5 md:shrink-0 md:border-r md:border-b-0">
+                <h2 className="text-center text-2xl font-semibold uppercase tracking-wide text-gray-700">
                     FreelanceCalc
                 </h2>
 
-                <img
-                    src='https://cdn-icons-png.flaticon.com/512/2138/2138508.png'
-                    alt='Perfil de usuario'
-                    width={120}
-                    height={120}
-                    className='mx-auto mt-6 rounded-full border-2 border-slate-500 p-1 object-cover'
-                />
+                <div className="mx-auto mt-6 flex h-28 w-28 items-center justify-center rounded-full border border-gray-300 bg-gray-50 text-gray-700">
+                    <svg className="h-14 w-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
+                        <rect x="3" y="4" width="18" height="12" rx="2" />
+                        <path d="M2 20h20" />
+                        <path d="m9 10-2 2 2 2M15 10l2 2-2 2M13 9l-2 6" />
+                    </svg>
+                    </div>
 
                 {/* Nombre de usuario */}
-                <p className='my-4 text-center text-sm text-slate-300'>
-                    <span className='mr-1.5 inline-block h-3 w-3 rounded-full bg-green-600'></span>
-                    Bienvenido - {user?.nombre}
+                <p className="my-4 text-center text-sm font-semibold text-gray-600">
+                    <span className="mr-1.5 inline-block h-2.5 w-2.5 rounded-full bg-green-600"></span>
+                    Bienvenido - {user?.nombre || "Usuario"}
                 </p>
 
                 {/* Rol de usuario */}
-                <p className='my-4 text-center text-sm text-slate-400'>
-                    Rol - {user?.rol}
+                <p className="text-center text-xs uppercase tracking-wider text-gray-400">
+                    Rol - {user?.rol || "Freelancer"}
                 </p>
 
-                <hr className='mt-5 border-slate-600' />
+                <hr className="my-5 border-gray-200" />
 
                 {/* Enlaces de navegación */}
-                <ul className='mt-5 space-y-2'>
-                    <li className='text-center'>
+                <ul className="space-y-2">
+                    <li>
                         <Link
-                            to='/dashboard'
-                            className={`block rounded-md px-3 py-2 text-lg font-medium transition-colors ${
-                                urlActual === '/dashboard'
-                                    ? 'bg-gray-900 text-slate-100'
-                                    : 'text-slate-300 hover:bg-gray-700 hover:text-white'
+                            to="/dashboard"
+                            className={`block rounded-xl px-4 py-2 text-center text-sm font-medium duration-300 ${
+                                urlActual === "/dashboard" || urlActual === "/dashboard/"
+                                    ? "bg-gray-600 text-white"
+                                    : "text-gray-600 hover:bg-gray-900 hover:text-white"
                             }`}
                         >
                             Dashboard
                         </Link>
                     </li>
 
-                    <li className='text-center'>
+                    <li>
                         <Link
-                            to='/dashboard/profile'
-                            className={`block rounded-md px-3 py-2 text-lg font-medium transition-colors ${
-                                urlActual === '/dashboard/profile'
-                                    ? 'bg-gray-900 text-slate-100'
-                                    : 'text-slate-300 hover:bg-gray-700 hover:text-white'
+                            to="/dashboard/profile"
+                            className={`block rounded-xl px-4 py-2 text-center text-sm font-medium duration-300 ${
+                                urlActual.startsWith("/dashboard/profile")
+                                    ? "bg-gray-600 text-white"
+                                    : "text-gray-600 hover:bg-gray-900 hover:text-white"
                             }`}
                         >
                             Perfil
                         </Link>
                     </li>
 
+                    <li>
+                        <Link
+                            to="/dashboard/list"
+                            className={`block rounded-xl px-4 py-2 text-center text-sm font-medium duration-300 ${
+                                urlActual.startsWith("/dashboard/list") ||
+                                urlActual.startsWith("/dashboard/details") ||
+                                urlActual.startsWith("/dashboard/update")
+                                    ? "bg-gray-600 text-white"
+                                    : "text-gray-600 hover:bg-gray-900 hover:text-white"
+                            }`}
+                        >
+                            Listar
+                        </Link>
+                    </li>
+
+                    <li>
+                        <Link
+                            to="/dashboard/create"
+                            className={`block rounded-xl px-4 py-2 text-center text-sm font-medium duration-300 ${
+                                urlActual.startsWith("/dashboard/create")
+                                    ? "bg-gray-600 text-white"
+                                    : "text-gray-600 hover:bg-gray-900 hover:text-white"
+                            }`}
+                        >
+                            Crear
+                        </Link>
+                    </li>
+
+                    <li>
+                        <Link
+                            to="/dashboard/chat"
+                            className={`block rounded-xl px-4 py-2 text-center text-sm font-medium duration-300 ${
+                                urlActual.startsWith("/dashboard/chat")
+                                    ? "bg-gray-600 text-white"
+                                    : "text-gray-600 hover:bg-gray-900 hover:text-white"
+                            }`}
+                        >
+                            Chat
+                        </Link>
+                    </li>
                 </ul>
             </aside>
 
-            <div className='flex min-h-screen min-w-0 flex-1 flex-col justify-between bg-gray-100'>
+            <div className="flex min-h-screen min-w-0 flex-1 flex-col justify-between bg-gray-50">
                 {/* Menú de navegación superior */}
-                <header className='flex items-center justify-center gap-5 bg-gray-800 py-3 px-4 md:justify-end'>
+                <header className="flex items-center justify-center gap-4 border-b border-gray-200 bg-white px-6 py-3 md:justify-end">
                     {/* Nombre de usuario */}
-                    <div className='text-sm font-semibold text-slate-100'>
-                        Usuario - {user?.nombre}
+                    <div className="text-sm font-semibold text-gray-600">
+                        {user?.nombre || "Usuario"}
                     </div>
 
-                    <div>
-                        <img
-                            src='https://cdn-icons-png.flaticon.com/512/4715/4715329.png'
-                            alt='Avatar de usuario'
-                            width={48}
-                            height={48}
-                            className='rounded-full border-2 border-green-600 object-cover'
-                        />
+                    <div className="flex h-11 w-11 items-center justify-center rounded-full border border-gray-300 bg-gray-100 text-gray-700">
+                        <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                            <circle cx="12" cy="8" r="4" />
+                            <path d="M4 20c0-3.3 3.6-6 8-6s8 2.7 8 6" />
+                        </svg>
                     </div>
 
                     {/* Botón salir */}
-                    <div>
-                        <Link
-                            to='/'
-                            onClick={() => clearToken()}
-                            className='block rounded-lg bg-red-800 px-4 py-1.5 text-center text-sm font-medium text-white transition-colors hover:bg-red-900'
-                        >
-                            Salir
-                        </Link>
-                    </div>
+                    <Link
+                        to="/"
+                        onClick={() => clearToken()}
+                        className="rounded-xl border border-gray-300 bg-gray-600 px-4 py-2 text-sm text-slate-200 duration-300 hover:bg-gray-900 hover:text-white"
+                    >
+                        Salir
+                    </Link>
                 </header>
 
-                
-                <main className='flex-1 overflow-y-auto p-6 sm:p-8'>
-                    <Outlet />
+                {/* Contenido principal */}
+                <main className="flex-1 overflow-y-auto p-6 sm:p-8">
+                    <div className="rounded-xl border border-gray-200 bg-white p-6">
+                        <Outlet />
+                    </div>
                 </main>
 
-                <footer className='bg-gray-800 py-3 px-4'>
-                    <p className='text-center text-sm text-slate-200 underline'>
+                {/* Pie de página */}
+                <footer className="border-t border-gray-200 bg-white px-4 py-3">
+                    <p className="text-center text-xs text-gray-400 underline">
                         Todos los derechos reservados
                     </p>
                 </footer>

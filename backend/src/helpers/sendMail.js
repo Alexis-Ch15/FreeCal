@@ -31,5 +31,18 @@ const sendMailToRecoveryPassword = (userMail, token) => {
     `
   )
 }
-
-export { sendMailToRegister, sendMailToRecoveryPassword }
+const sendMailToClient = (userMail, password) => {
+    return sendMail(
+        userMail,
+        "Bienvenido a FreeCalc - Credenciales de acceso",
+        `
+            <h1>FreeCalc</h1>
+            <p>Bienvenido a FreeCalc, estas son tus credenciales de acceso para consultar tus proyectos y cotizaciones:</p>
+            <p><strong>Contraseña:</strong> ${password}</p>
+            <a href="${process.env.URL_BACKEND}login">Iniciar sesión</a>
+            <hr>
+            <footer>El equipo de FreeCalc te da la más cordial bienvenida.</footer>
+        `
+    )
+}
+export { sendMailToRegister, sendMailToRecoveryPassword,sendMailToClient}
